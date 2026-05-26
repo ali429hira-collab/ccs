@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CCS Learning - Fun Learning for Kids!</title>
+    <meta name="description" content="A beginner-friendly learning platform for Class 1-5 students with Coding, Typing, and Quizzes.">
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Google Fonts for Kids (Outfit & Comic Neue) -->
+    <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Header Section -->
+    <header class="navbar">
+        <div class="logo">
+            <i class="fa-solid fa-graduation-cap"></i> CCS Learning
+        </div>
+        <nav class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#games">Games & Quiz</a>
+            <a href="#typing">Typing</a>
+            <a href="#coding">Coding</a>
+            <a href="login.html" class="login-btn animated-btn" style="text-decoration: none;"><i class="fa-solid fa-user"></i> Login</a>
+            <button id="theme-toggle" class="theme-btn" aria-label="Toggle Dark/Light Mode">
+                <i class="fa-solid fa-moon"></i>
+            </button>
+        </nav>
+        <!-- Mobile Menu Toggle -->
+        <button class="menu-toggle" id="mobile-menu" aria-label="Open Menu">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+    </header>
+
+    <!-- Global Timer -->
+    <div id="global-timer" class="global-timer" style="display: none;">Session: 00:00</div>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Welcome to <span class="highlight">CCS Learning!</span> 🚀</h1>
+            <p>Learn Coding, Play Quizzes, and Practice Typing in a fun and interactive way.</p>
+            <button class="start-btn animated-btn" onclick="startGlobalTimer()">Start Learning Now! <i class="fa-solid fa-arrow-right"></i></button>
+        </div>
+        <div class="hero-image">
+            <img src="https://api.dicebear.com/7.x/bottts/svg?seed=CCS&backgroundColor=b6e3f4" alt="Cute Robot Mascot" class="mascot floating">
+        </div>
+    </section>
+
+    <!-- Progress Section -->
+    <section class="progress-section">
+        <h2>Your Learning Progress 🏆</h2>
+        <div class="progress-container">
+            <div class="progress-bar" id="student-progress">40%</div>
+        </div>
+        <p>Keep going! You are doing great!</p>
+    </section>
+
+    <!-- Features / Modules Grid -->
+    <section class="features">
+        <h2 class="section-title">What do you want to learn today? 🤔</h2>
+        <div class="cards-grid">
+            <!-- Quiz Card -->
+            <div class="card" id="games">
+                <div class="card-icon"><i class="fa-solid fa-gamepad"></i></div>
+                <h3>Live Quiz & Games</h3>
+                <p>Play fun math and science quizzes to test your brain!</p>
+                <a href="quiz.html" class="card-btn animated-btn" style="text-decoration: none;">Play Now</a>
+            </div>
+            
+            <!-- Typing Card -->
+            <div class="card" id="typing">
+                <div class="card-icon"><i class="fa-solid fa-keyboard"></i></div>
+                <h3>Typing Practice</h3>
+                <p>Learn to type fast with our interactive keyboard practice.</p>
+                <a href="typing.html" class="card-btn animated-btn" style="text-decoration: none;">Start Typing</a>
+            </div>
+
+            <!-- Coding Card -->
+            <div class="card" id="coding">
+                <div class="card-icon"><i class="fa-solid fa-code"></i></div>
+                <h3>HTML Coding</h3>
+                <p>Build your first website and learn the basics of coding.</p>
+                <a href="coding.html" class="card-btn animated-btn" style="text-decoration: none;">Start Coding</a>
+            </div>
+
+            <!-- Certificate Card -->
+            <div class="card">
+                <div class="card-icon"><i class="fa-solid fa-certificate"></i></div>
+                <h3>Certificates</h3>
+                <p>Complete tasks to earn shiny achievement badges!</p>
+                <a href="certificate.html" class="card-btn animated-btn" style="text-decoration: none;">View Badges</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Audio Effect (Hidden) -->
+    <audio id="click-sound" src="https://actions.google.com/sounds/v1/cartoon/cartoon_boing.ogg" preload="auto"></audio>
+
+    <!-- Footer -->
+    <footer>
+        <p>Made with ❤️ for Class 1-5 Students</p>
+        <p>CCS Learning Project © 2026</p>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/script.js"></script>
+</body>
+</html>

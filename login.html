@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Login - CCS Learning</title>
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Google Fonts for Kids -->
+    <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Header Section (Simplified) -->
+    <header class="navbar">
+        <div class="logo">
+            <i class="fa-solid fa-graduation-cap"></i> CCS Learning
+        </div>
+        <nav class="nav-links">
+            <a href="index.html"><i class="fa-solid fa-house"></i> Back to Home</a>
+            <button id="theme-toggle" class="theme-btn" aria-label="Toggle Dark/Light Mode">
+                <i class="fa-solid fa-moon"></i>
+            </button>
+        </nav>
+    </header>
+
+    <!-- Global Timer -->
+    <div id="global-timer" class="global-timer" style="display: none;">Session: 00:00</div>
+
+    <!-- Login Section -->
+    <section class="login-page">
+        <div class="login-box">
+            <div class="login-avatar">
+                <i class="fa-solid fa-user-astronaut"></i>
+            </div>
+            <h2>Student Login!</h2>
+            <form onsubmit="handleLogin(event)">
+                <div class="input-group">
+                    <label for="username">Secret Username</label>
+                    <input type="text" id="username" placeholder="Enter your username..." required>
+                </div>
+                <div class="input-group">
+                    <label for="password">Secret Password</label>
+                    <input type="password" id="password" placeholder="Enter your password..." required>
+                </div>
+                <button type="submit" class="animated-btn login-submit-btn">Let's Go! <i class="fa-solid fa-rocket"></i></button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Audio Effect -->
+    <audio id="click-sound" src="https://actions.google.com/sounds/v1/cartoon/cartoon_boing.ogg" preload="auto"></audio>
+    <audio id="success-sound" src="https://actions.google.com/sounds/v1/cartoon/pop.ogg" preload="auto"></audio>
+
+    <script src="js/script.js"></script>
+    <script>
+        // Specific Login Logic
+        function handleLogin(event) {
+            event.preventDefault(); // Prevent page reload
+            
+            // Play success sound
+            const successSound = document.getElementById('success-sound');
+            if(successSound) {
+                successSound.currentTime = 0;
+                successSound.play();
+            }
+
+            // Simple demo logic
+            const btn = document.querySelector('.login-submit-btn');
+            const usernameInput = document.getElementById('username').value;
+            
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Logging in...';
+            
+            setTimeout(() => {
+                // Save the username to local storage
+                localStorage.setItem('studentName', usernameInput);
+                localStorage.setItem('sessionStartTime', Date.now()); // Restart timer on new login
+                alert("Login Successful! Welcome to CCS Learning, " + usernameInput + "!");
+                window.location.href = "index.html";
+            }, 1500);
+        }
+    </script>
+</body>
+</html>

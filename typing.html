@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Typing Practice - CCS Learning</title>
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Header Section -->
+    <header class="navbar">
+        <div class="logo">
+            <i class="fa-solid fa-keyboard"></i> Typing Practice
+        </div>
+        <nav class="nav-links">
+            <a href="index.html"><i class="fa-solid fa-house"></i> Back to Home</a>
+            <button id="theme-toggle" class="theme-btn" aria-label="Toggle Dark/Light Mode">
+                <i class="fa-solid fa-moon"></i>
+            </button>
+        </nav>
+    </header>
+
+    <!-- Global Timer -->
+    <div id="global-timer" class="global-timer" style="display: none;">Session: 00:00</div>
+
+    <!-- Typing Area -->
+    <section class="typing-container" id="typing-area">
+        <div class="typing-header">
+            <span id="timer-display">Time: 30s</span>
+            <span id="score-display">Score: 0</span>
+        </div>
+        
+        <div class="word-display" id="word-display">Ready?</div>
+        
+        <input type="text" class="typing-input" id="typing-input" placeholder="Type the word here..." autocomplete="off">
+        
+        <p class="typing-message" id="message">Start typing to begin the timer!</p>
+    </section>
+
+    <!-- Result Area -->
+    <section class="typing-container typing-result" id="result-area">
+        <h2>Time's Up! ⏰</h2>
+        <p>You typed this many words correctly:</p>
+        <div class="score-display" id="final-score">0</div>
+        <p id="wpm-display" style="font-size: 1.5rem; font-weight: bold; color: var(--text-color); margin-bottom: 2rem;">WPM: 0</p>
+        
+        <a href="typing.html" class="animated-btn" style="text-decoration: none;"><i class="fa-solid fa-rotate-right"></i> Try Again</a>
+        &nbsp;&nbsp;
+        <a href="index.html" class="animated-btn login-btn" style="text-decoration: none;"><i class="fa-solid fa-house"></i> Go Home</a>
+    </section>
+
+    <!-- Audio Effects -->
+    <audio id="type-sound" src="https://actions.google.com/sounds/v1/cartoon/woodblock_high.ogg" preload="auto"></audio>
+    <audio id="error-sound" src="https://actions.google.com/sounds/v1/cartoon/slip.ogg" preload="auto"></audio>
+    <audio id="win-sound" src="https://actions.google.com/sounds/v1/cartoon/trumpet_success.ogg" preload="auto"></audio>
+
+    <script src="js/script.js"></script>
+    <script>
+        const words = [
+            "apple", "mouse", "keyboard", "screen", "click", "game", "code", "learn", 
+            "smart", "play", "robot", "fun", "math", "enter", "space", "shift",
+            "hello", "world", "kid", "school", "book", "fast", "type", "star"
+        ];
+
+        let time = 30;
+        let score = 0;
+        let isPlaying = false;
+        let currentWord = "";
+        let timerInterval;
+
+        const wordDisplay = document.getElementById('word-display');
+        const typingInput = document.getElementById('typing-input');
+        const timerDisplay = document.getElementById('timer-display');
+        const scoreDisplayText = document.getElementById('score-display');
+        const message = document.getElementById('message');
+        
+        const typingArea = document.getElementById('typing-area');
+        const resultArea = document.getElementById('result-area');
+        
+        const typeSound = document.getElementById('type-sound');
+        const errorSound = document.getElementById('error-sound');
+        const winSound = document.getElementById('win-sound');
+
+        // Pick a random word
+        function generateWord() {
+            const randomIndex = Math.floor(Math.random() * words.length);
+            currentWord = words[randomIndex];
+            wordDisplay.innerText = currentWord;
+            wordDisplay.classList.remove('error');
+        }
+
+        // Start Game
+        function startGame() {
+            isPlaying = true;
+            generateWord();
+            timerInterval = setInterval(updateTimer, 1000);
+            message.innerText = "Keep going! You are doing great!";
+        }
+
+        // Timer countdown
+        function updateTimer() {
+            time--;
+            timerDisplay.innerText = `Time: ${time}s`;
+            if (time === 0) {
+                endGame();
+            }
+        }
+
+        // Input listener
+        typingInput.addEventListener('input', (e) => {
+            if (!isPlaying && e.target.value.length > 0) {
+                startGame();
+            }
+
+            const typedText = e.target.value.toLowerCase().trim();
+
+            if(typeSound) { typeSound.currentTime = 0; typeSound.play(); }
+
+            if (typedText === currentWord) {
+                // Correct match
+                score++;
+                scoreDisplayText.innerText = `Score: ${score}`;
+                e.target.value = ''; // clear input
+                generateWord(); // new word
+            } else if (currentWord.startsWith(typedText)) {
+                // Correct prefix
+                wordDisplay.classList.remove('error');
+            } else {
+                // Typo
+                wordDisplay.classList.add('error');
+                if(errorSound) { errorSound.currentTime = 0; errorSound.play(); }
+            }
+        });
+
+        function endGame() {
+            isPlaying = false;
+            clearInterval(timerInterval);
+            
+            typingArea.style.display = 'none';
+            resultArea.style.display = 'block';
+            
+            document.getElementById('final-score').innerText = score;
+            
+            // WPM calculation (Words per minute based on 30 seconds)
+            const wpm = score * 2; 
+            document.getElementById('wpm-display').innerText = `Words Per Minute (WPM): ${wpm}`;
+
+            if(winSound) { winSound.currentTime = 0; winSound.play(); }
+
+            // Update Progress in localStorage
+            let currentProgress = parseInt(localStorage.getItem('progress') || '40');
+            currentProgress = Math.min(currentProgress + 15, 100);
+            localStorage.setItem('progress', currentProgress);
+        }
+        
+        // Initial setup
+        generateWord();
+    </script>
+</body>
+</html>

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Computer Quiz - CCS Learning</title>
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Header Section -->
+    <header class="navbar">
+        <div class="logo">
+            <i class="fa-solid fa-gamepad"></i> Computer Quiz
+        </div>
+        <nav class="nav-links">
+            <a href="index.html"><i class="fa-solid fa-house"></i> Back to Home</a>
+            <button id="theme-toggle" class="theme-btn" aria-label="Toggle Dark/Light Mode">
+                <i class="fa-solid fa-moon"></i>
+            </button>
+        </nav>
+    </header>
+
+    <!-- Global Timer -->
+    <div id="global-timer" class="global-timer" style="display: none;">Session: 00:00</div>
+
+    <!-- Quiz Area -->
+    <section class="quiz-container" id="quiz-area">
+        <div class="quiz-header">
+            <span id="question-counter">Question 1 / 10</span>
+            <span id="score-tracker">Score: 0</span>
+        </div>
+        
+        <h2 class="question-text" id="question-text">Loading question...</h2>
+        
+        <div class="options-grid" id="options-grid">
+            <!-- Options will be injected here by JS -->
+        </div>
+    </section>
+
+    <!-- Quiz Result Area -->
+    <section class="quiz-container quiz-result" id="result-area">
+        <h2>Quiz Completed! 🎉</h2>
+        <p>You did a great job! Here is your final score:</p>
+        <div class="score-display" id="final-score">0 / 5</div>
+        <p id="result-message">Awesome work!</p>
+        <br>
+        <a href="quiz.html" class="animated-btn" style="text-decoration: none;"><i class="fa-solid fa-rotate-right"></i> Play Again</a>
+        &nbsp;&nbsp;
+        <a href="index.html" class="animated-btn login-btn" style="text-decoration: none;"><i class="fa-solid fa-house"></i> Go Home</a>
+    </section>
+
+    <!-- Audio Effects -->
+    <audio id="correct-sound" src="https://actions.google.com/sounds/v1/cartoon/cartoon_cowbell.ogg" preload="auto"></audio>
+    <audio id="wrong-sound" src="https://actions.google.com/sounds/v1/cartoon/slip.ogg" preload="auto"></audio>
+    <audio id="win-sound" src="https://actions.google.com/sounds/v1/cartoon/trumpet_success.ogg" preload="auto"></audio>
+
+    <script src="js/script.js"></script>
+    <script>
+        // Large Bank of Computer Quiz Questions for Kids
+        const allQuestions = [
+            { question: "What is the 'Brain' of the computer?", options: ["Monitor", "Mouse", "CPU", "Keyboard"], correct: 2 },
+            { question: "Which device is used to type letters and numbers?", options: ["Printer", "Keyboard", "Mouse", "Speaker"], correct: 1 },
+            { question: "Which computer part looks like a real animal with a tail?", options: ["Mouse", "Monitor", "CPU", "Printer"], correct: 0 },
+            { question: "What do we look at to see pictures and movies on a computer?", options: ["Keyboard", "Mouse", "CPU", "Monitor"], correct: 3 },
+            { question: "Which of these is a Web Browser?", options: ["MS Paint", "Google Chrome", "Notepad", "Calculator"], correct: 1 },
+            { question: "Which device is used to listen to music?", options: ["Microphone", "Monitor", "Speaker", "Mouse"], correct: 2 },
+            { question: "What is the longest key on the keyboard?", options: ["Enter Key", "Spacebar", "Shift Key", "Caps Lock"], correct: 1 },
+            { question: "Which device prints your drawing on paper?", options: ["Monitor", "CPU", "Keyboard", "Printer"], correct: 3 },
+            { question: "What does a computer need to work?", options: ["Water", "Electricity", "Petrol", "Food"], correct: 1 },
+            { question: "Where do we draw pictures on a computer?", options: ["MS Word", "Notepad", "MS Paint", "Google Chrome"], correct: 2 },
+            { question: "Which key do we press to go to the next line?", options: ["Enter", "Spacebar", "Backspace", "Delete"], correct: 0 },
+            { question: "If you make a mistake typing, which key removes it?", options: ["Enter", "Shift", "Backspace", "Spacebar"], correct: 2 },
+            { question: "A laptop is a type of...", options: ["Television", "Computer", "Mobile", "Printer"], correct: 1 },
+            { question: "Which device allows you to talk to your friends online?", options: ["Speaker", "Monitor", "Microphone", "Mouse"], correct: 2 },
+            { question: "What do we use to click and drag items on the screen?", options: ["Mouse", "Printer", "Keyboard", "Speaker"], correct: 0 }
+        ];
+
+        // Shuffle and pick 10 random questions
+        let questions = allQuestions.sort(() => 0.5 - Math.random()).slice(0, 10);
+
+        let currentQuestionIndex = 0;
+        let score = 0;
+
+        const questionText = document.getElementById('question-text');
+        const optionsGrid = document.getElementById('options-grid');
+        const questionCounter = document.getElementById('question-counter');
+        const scoreTracker = document.getElementById('score-tracker');
+        const quizArea = document.getElementById('quiz-area');
+        const resultArea = document.getElementById('result-area');
+        
+        const correctSound = document.getElementById('correct-sound');
+        const wrongSound = document.getElementById('wrong-sound');
+        const winSound = document.getElementById('win-sound');
+
+        function loadQuestion() {
+            const currentQ = questions[currentQuestionIndex];
+            questionText.innerText = currentQ.question;
+            questionCounter.innerText = `Question ${currentQuestionIndex + 1} / ${questions.length}`;
+            
+            optionsGrid.innerHTML = ''; // Clear old options
+            
+            currentQ.options.forEach((opt, index) => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn';
+                btn.innerText = opt;
+                btn.onclick = () => checkAnswer(index, btn);
+                optionsGrid.appendChild(btn);
+            });
+        }
+
+        function checkAnswer(selectedIndex, btnElement) {
+            // Disable all buttons to prevent multiple clicks
+            const allBtns = document.querySelectorAll('.option-btn');
+            allBtns.forEach(b => b.disabled = true);
+
+            const correctIndex = questions[currentQuestionIndex].correct;
+
+            if (selectedIndex === correctIndex) {
+                btnElement.classList.add('correct');
+                score++;
+                scoreTracker.innerText = `Score: ${score}`;
+                if(correctSound) { correctSound.currentTime = 0; correctSound.play(); }
+            } else {
+                btnElement.classList.add('wrong');
+                // Highlight the correct one
+                allBtns[correctIndex].classList.add('correct');
+                if(wrongSound) { wrongSound.currentTime = 0; wrongSound.play(); }
+            }
+
+            // Wait 1.5 seconds, then load next question or show result
+            setTimeout(() => {
+                currentQuestionIndex++;
+                if (currentQuestionIndex < questions.length) {
+                    loadQuestion();
+                } else {
+                    showResult();
+                }
+            }, 1500);
+        }
+
+        function showResult() {
+            quizArea.style.display = 'none';
+            resultArea.style.display = 'block';
+            document.getElementById('final-score').innerText = `${score} / ${questions.length}`;
+            
+            if(winSound) { winSound.currentTime = 0; winSound.play(); }
+
+            // Update Progress Bar value in localStorage for demo
+            let currentProgress = parseInt(localStorage.getItem('progress') || '40');
+            currentProgress = Math.min(currentProgress + 20, 100);
+            localStorage.setItem('progress', currentProgress);
+        }
+
+        // Initialize first question
+        loadQuestion();
+    </script>
+</body>
+</html>

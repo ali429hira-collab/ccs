@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Coding - CCS Learning</title>
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Header Section -->
+    <header class="navbar">
+        <div class="logo">
+            <i class="fa-solid fa-code"></i> HTML Coding
+        </div>
+        <nav class="nav-links">
+            <a href="index.html"><i class="fa-solid fa-house"></i> Back to Home</a>
+            <button id="theme-toggle" class="theme-btn" aria-label="Toggle Dark/Light Mode">
+                <i class="fa-solid fa-moon"></i>
+            </button>
+        </nav>
+    </header>
+
+    <!-- Global Timer -->
+    <div id="global-timer" class="global-timer" style="display: none;">Session: 00:00</div>
+
+    <!-- Coding Area -->
+    <section class="coding-container">
+        <div class="coding-header">
+            <h2>Build Your First Website! 🌍</h2>
+            <p>Try typing: <code>&lt;h1&gt;Hello World!&lt;/h1&gt;</code> or <code>&lt;button&gt;Click Me&lt;/button&gt;</code></p>
+        </div>
+        
+        <div class="coding-workspace">
+            <!-- Left Side: Code Editor -->
+            <div class="editor-section">
+                <h3><i class="fa-solid fa-terminal"></i> Write Code Here:</h3>
+                <textarea id="code-editor" class="code-editor" placeholder="Type your HTML code here..."></textarea>
+                <br>
+                <button class="animated-btn" onclick="checkCodeMission()">Submit Code Mission 🚀</button>
+            </div>
+            
+            <!-- Right Side: Live Preview -->
+            <div class="preview-section">
+                <h3><i class="fa-solid fa-eye"></i> Live Preview:</h3>
+                <div id="live-preview" class="live-preview">
+                    <!-- HTML renders here -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Audio Effects -->
+    <audio id="type-sound" src="https://actions.google.com/sounds/v1/cartoon/woodblock_high.ogg" preload="auto"></audio>
+    <audio id="success-sound" src="https://actions.google.com/sounds/v1/cartoon/trumpet_success.ogg" preload="auto"></audio>
+
+    <script src="js/script.js"></script>
+    <script>
+        const editor = document.getElementById('code-editor');
+        const preview = document.getElementById('live-preview');
+        const typeSound = document.getElementById('type-sound');
+        const successSound = document.getElementById('success-sound');
+
+        // Live Preview Logic
+        editor.addEventListener('input', () => {
+            // Render HTML directly
+            preview.innerHTML = editor.value;
+            
+            // Play faint typing sound
+            if(typeSound) {
+                typeSound.currentTime = 0;
+                typeSound.volume = 0.2;
+                typeSound.play();
+            }
+        });
+
+        // Demo specific logic: Submit Code Mission
+        function checkCodeMission() {
+            const code = editor.value.toLowerCase();
+            
+            if (code.includes('<h1>') || code.includes('<button>') || code.includes('<p>')) {
+                if(successSound) { successSound.currentTime = 0; successSound.play(); }
+                alert("Awesome job! You are a real coder now! 🎉");
+                
+                // Update progress in localStorage
+                let currentProgress = parseInt(localStorage.getItem('progress') || '40');
+                currentProgress = Math.min(currentProgress + 20, 100);
+                localStorage.setItem('progress', currentProgress);
+            } else {
+                alert("Try writing an <h1> tag to make big text!");
+            }
+        }
+    </script>
+</body>
+</html>
